@@ -43,3 +43,8 @@ inventario_sqlite/
 │   ├── matriz_pruebas.md                      # Matriz detallada de 16 casos de prueba (P01–P16)
 │   └── evidencias/                            # Capturas reales de ejecución y pruebas (E1–E8)
 └── pubspec.yaml                               # Dependencias (sqflite, path)
+## Conclusiones
+
+* **Persistencia Local Confiable con SQLite:** La implementación del patrón *Singleton* en `DatabaseHelper` junto con restricciones de integridad a nivel de esquema (`NOT NULL` y `CHECK`) garantiza que el almacenamiento local en `inventario.db` mantenga consistencia entre sesiones, incluso tras el cierre completo de la aplicación.
+* **Separación de Responsabilidades y Mantenibilidad:** Dividir el proyecto en capas independientes (`models`, `database`, `screens` y `widgets`) permitió reutilizar un único formulario para las operaciones de creación y edición, reduciendo duplicidad de código y facilitando el mantenimiento.
+* **Validación Preventiva y Calidad de Software:** La combinación de validaciones en interfaz (`Form` y `TextFormField`), consultas parametrizadas (`whereArgs`), verificación mediante 16 casos de prueba funcionales (`P01`–`P16`) y análisis estático limpio (`flutter analyze` y `flutter test`) asegura una experiencia robusta y libre de errores de ejecución.
